@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jadwal Team Operation</title>
+<title>Jadwal Outage PT MEI</title>
 <style>
 :root{color-scheme:light;--k:1;--bg:#f4f6fa;--card:#fff;--tx:#14213d;--mut:#667085;--bd:#dfe3ea;--hd:#1f3864;--g:#92d050;--b:#9dc3e6;--o:#eceff3;--or:#c00000;--ac:#ffc000;--in:#fff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -85,7 +85,7 @@ th{font-weight:600;color:var(--mut);padding:0 4px}
 </head>
 <body>
 <header>
-<div class="top"><h1>Jadwal Operation (Forced Outage U1)</h1><button class="gear" id="gear" aria-label="Pengaturan tampilan"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></div>
+<div class="top"><h1>Jadwal Outage PT MEI</h1><button class="gear" id="gear" aria-label="Pengaturan tampilan"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></div>
 <nav id="nav"></nav>
 <div class="sp hide" id="sp"><h4>Mode tampilan</h4><div class="seg"><button data-th="dark">Gelap</button><button data-th="light">Terang</button></div><h4>Ukuran</h4><div class="seg"><button data-sz="s">Kecil</button><button data-sz="m">Sedang</button><button data-sz="l">Besar</button></div></div>
 </header>
@@ -111,7 +111,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 function status(e,t){const i=Math.round((t-parse(S.start))/864e5),sh=S.shift[e.gs],ou=S.out[e.go];
  if(!sh||!ou)return "?";return sh[mod(i,sh.length)]==="OFF"?"OFF":ou[mod(i,ou.length)]}
 let tab="cari",sel=todayT(),ci=0,mon=Date.UTC(new Date(sel).getUTCFullYear(),new Date(sel).getUTCMonth(),1);
-const TABS=[["cari","Cari Tanggal"],["jadwal","per Karyawan"],["tim","Seluruh Tim"]];
+const TABS=[["cari","Cari Tanggal"],["jadwal","Per Karyawan"],["tim","Seluruh Tim"]];
 
 const PH="foto/",EXT=[".jpg",".jpeg",".png",".webp"];
 const av=e=>`<img class="av" loading="lazy" alt="" data-n="${esc(e.nama)}" src="${PH}${encodeURIComponent(e.nama)}.jpg">`;
@@ -123,27 +123,28 @@ document.addEventListener("click",ev=>{const t=ev.target;
  if(t&&t.tagName==="IMG"&&t.classList.contains("av")){const e=S.emp.find(x=>x.nama===t.dataset.n),d=document.createElement("div");d.className="lb";
   d.innerHTML=`<img alt="" src="${esc(t.src)}"><div><b>${esc(t.dataset.n)}</b>${e&&e.role?`<small>${esc(e.role)}</small>`:""}</div><i>Ketuk untuk menutup</i>`;
   d.onclick=()=>d.remove();document.body.appendChild(d)}});
+const imgPal=()=>TP.th==="dark"?{bg:"#0f1420",card:"#1a2133",tx:"#e8ecf4",mut:"#98a2b3",bd:"#2b3550",off:"#2b3550",offTx:"#ff8a8a",offNum:"#ff8a8a",wk:"#ff8a8a",ft:"#6b7790"}:{bg:"#f4f6fa",card:"#fff",tx:"#14213d",mut:"#667085",bd:"#dfe3ea",off:"#eceff3",offTx:"#c00000",offNum:"#c0504d",wk:"#c0504d",ft:"#98a2b3"};
 function dlJpg(){
  if(!S.emp.length)return;
  const e=S.emp[ci]||S.emp[0],d=new Date(mon),y=d.getUTCFullYear(),m=d.getUTCMonth(),first=d.getUTCDay(),n=new Date(Date.UTC(y,m+1,0)).getUTCDate();
  const rows=Math.ceil((first+n)/7),Z=2,W=750,P=30,G=6,cw=(W-2*P-6*G)/7,ch=62,top=196,H=top+rows*(ch+G)+60;
  const cv=document.createElement("canvas");cv.width=W*Z;cv.height=H*Z;const c=cv.getContext("2d");c.scale(Z,Z);
- const FF="'Segoe UI',Roboto,Arial,sans-serif";
+ const FF="'Segoe UI',Roboto,Arial,sans-serif",C=imgPal();
  const rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
- c.fillStyle="#f4f6fa";c.fillRect(0,0,W,H);c.textBaseline="middle";c.textAlign="left";
- c.fillStyle="#667085";c.font="13px "+FF;c.fillText("Karyawan",P,32);
- rr(P,46,W-2*P,44,8);c.fillStyle="#fff";c.fill();c.strokeStyle="#dfe3ea";c.lineWidth=1;c.stroke();
- c.fillStyle="#14213d";c.font="18px "+FF;c.fillText(e.nama,P+16,68);
+ c.fillStyle=C.bg;c.fillRect(0,0,W,H);c.textBaseline="middle";c.textAlign="left";
+ c.fillStyle=C.mut;c.font="13px "+FF;c.fillText("Karyawan",P,32);
+ rr(P,46,W-2*P,44,8);c.fillStyle=C.card;c.fill();c.strokeStyle=C.bd;c.lineWidth=1;c.stroke();
+ c.fillStyle=C.tx;c.font="18px "+FF;c.fillText(e.nama,P+16,68);
  c.textAlign="center";c.font="bold 21px "+FF;c.fillText(MN[m]+" "+y,W/2,132);
- c.font="14px "+FF;c.fillStyle="#667085";DN.forEach((x,i)=>c.fillText(x.slice(0,3),P+i*(cw+G)+cw/2,172));
- const col={I:"#92d050",II:"#9dc3e6",III:"#d9b8f0",OFF:"#eceff3"},cnt={};
+ c.font="14px "+FF;c.fillStyle=C.mut;DN.forEach((x,i)=>c.fillText(x.slice(0,3),P+i*(cw+G)+cw/2,172));
+ const col={I:"#92d050",II:"#9dc3e6",III:"#d9b8f0",OFF:C.off},cnt={};
  for(let i=1;i<=n;i++){const t=Date.UTC(y,m,i),s=status(e,t),q=first+i-1,x=P+(q%7)*(cw+G),yy=top+Math.floor(q/7)*(ch+G);cnt[s]=(cnt[s]||0)+1;
-  rr(x,yy,cw,ch,10);c.fillStyle=col[s]||"#eceff3";c.fill();
-  c.fillStyle=s==="OFF"?"#c0504d":"#3a4452";c.font="13px "+FF;c.fillText(String(i),x+cw/2,yy+16);
-  c.fillStyle=s==="OFF"?"#c00000":"#14213d";c.font="bold 18px "+FF;c.fillText(s,x+cw/2,yy+40)}
- c.textAlign="left";c.fillStyle="#667085";c.font="14px "+FF;
+  rr(x,yy,cw,ch,10);c.fillStyle=col[s]||C.off;c.fill();
+  c.fillStyle=s==="OFF"?C.offNum:"#3a4452";c.font="13px "+FF;c.fillText(String(i),x+cw/2,yy+16);
+  c.fillStyle=s==="OFF"?C.offTx:"#14213d";c.font="bold 18px "+FF;c.fillText(s,x+cw/2,yy+40)}
+ c.textAlign="left";c.fillStyle=C.mut;c.font="14px "+FF;
  c.fillText("Bulan ini: Shift I "+(cnt.I||0)+" hari \u00b7 Shift II "+(cnt.II||0)+" hari \u00b7 OFF "+(cnt.OFF||0)+" hari",P,H-34);
- c.textAlign="right";c.fillStyle="#98a2b3";c.font="12px "+FF;c.fillText("Jadwal Outage PT MEI",W-P,H-12);
+ c.textAlign="right";c.fillStyle=C.ft;c.font="12px "+FF;c.fillText("Jadwal Outage PT MEI",W-P,H-12);
  const fn=("Jadwal_"+e.nama+"_"+MN[m]+"_"+y).replace(/[^\w\-]+/g,"_")+".jpg";
  cv.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)},"image/jpeg",.92)}
 document.addEventListener("click",ev=>{const b=ev.target&&ev.target.closest?ev.target.closest("button"):null;if(b&&b.dataset&&"dl" in b.dataset)dlJpg()});
@@ -225,26 +226,26 @@ function vTim(){
  let h=`<div class="mnav"><button class="btn" data-mon="-1">‹</button><strong>${MN[m]} ${y}</strong><button class="btn" data-mon="1">›</button></div><div class="scroll"><table class="tm"><tr><th class="nm"></th>${days.map(x=>`<th class="${cl(x)}">${DN[x.w].slice(0,3)}</th>`).join("")}</tr><tr><th class="nm"></th>${days.map(x=>`<th class="${cl(x)}">${x.i}</th>`).join("")}</tr>`;
  S.emp.forEach((e,r)=>{h+=`<tr><td class="nm">${esc(e.nama)}</td>${st[r].map(s=>`<td class="s-${s}">${s}</td>`).join("")}</tr>`});
  [["I","Jumlah Shift I"],["II","Jumlah Shift II"],["OFF","Jumlah OFF"]].forEach(([k,l])=>{h+=`<tr><td class="nm cs">${l}</td>${days.map((x,j)=>`<td class="cs">${st.filter(a=>a[j]===k).length}</td>`).join("")}</tr>`});
- return h+`</table></div><p class="mut">Geser ke kanan untuk melihat tanggal berikutnya.</p><div style="text-align:right"><button class="btn pri" data-dltim>Unduh Jadwal (.jpg)</button></div>`}
+ return h+`</table></div><p class="mut">Geser ke kanan untuk melihat tanggal berikutnya.</p><div style="text-align:right"><button class="btn pri" data-dltim>Unduh Gambar (JPG)</button></div>`}
 function dlTim(){
  if(!S.emp.length)return;const d=new Date(mon),y=d.getUTCFullYear(),m=d.getUTCMonth(),n=new Date(Date.UTC(y,m+1,0)).getUTCDate();
  const Z=2,P=24,NW=190,CW=34,RH=30,R=S.emp.length,y0=88,y1=y0+52,W=P*2+NW+n*CW,H=y1+(R+3)*RH+8+44;
  const cv=document.createElement("canvas");cv.width=W*Z;cv.height=H*Z;const c=cv.getContext("2d");c.scale(Z,Z);
- const FF="'Segoe UI',Roboto,Arial,sans-serif",col={I:"#92d050",II:"#9dc3e6",III:"#d9b8f0",OFF:"#eceff3"};
+ const C=imgPal(),FF="'Segoe UI',Roboto,Arial,sans-serif",col={I:"#92d050",II:"#9dc3e6",III:"#d9b8f0",OFF:C.off};
  const rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
- c.fillStyle="#f4f6fa";c.fillRect(0,0,W,H);c.textBaseline="middle";c.textAlign="left";
- c.fillStyle="#14213d";c.font="bold 22px "+FF;c.fillText("Jadwal Outage PT MEI",P,32);
- c.fillStyle="#667085";c.font="16px "+FF;c.fillText(MN[m]+" "+y,P,60);
+ c.fillStyle=C.bg;c.fillRect(0,0,W,H);c.textBaseline="middle";c.textAlign="left";
+ c.fillStyle=C.tx;c.font="bold 22px "+FF;c.fillText("Jadwal Outage PT MEI",P,32);
+ c.fillStyle=C.mut;c.font="16px "+FF;c.fillText(MN[m]+" "+y,P,60);
  c.textAlign="center";
  for(let i=1;i<=n;i++){const t=Date.UTC(y,m,i),w=new Date(t).getUTCDay(),x=P+NW+(i-1)*CW+CW/2,we=w===0||w===6;
-  c.fillStyle=we?"#c0504d":"#667085";c.font="11px "+FF;c.fillText(DN[w].slice(0,3),x,y0+11);
-  c.fillStyle=we?"#c0504d":"#14213d";c.font="bold 13px "+FF;c.fillText(String(i),x,y0+36)}
- const rowAt=(r,label,vals,cell)=>{const yy=y1+r*RH+(r>=R?8:0);c.textAlign="left";c.fillStyle=cell?"#667085":"#14213d";c.font=(cell?"bold ":"")+"14px "+FF;c.fillText(label,P+8,yy+RH/2);
-  c.textAlign="center";vals.forEach((v,i)=>{const x=P+NW+i*CW;if(!cell){rr(x+1,yy+1,CW-2,RH-2,6);c.fillStyle=col[v]||"#eceff3";c.fill();c.fillStyle=v==="OFF"?"#c00000":"#14213d"}else c.fillStyle="#667085";c.font="bold 13px "+FF;c.fillText(String(v),x+CW/2,yy+RH/2)})};
+  c.fillStyle=we?C.wk:C.mut;c.font="11px "+FF;c.fillText(DN[w].slice(0,3),x,y0+11);
+  c.fillStyle=we?C.wk:C.tx;c.font="bold 13px "+FF;c.fillText(String(i),x,y0+36)}
+ const rowAt=(r,label,vals,cell)=>{const yy=y1+r*RH+(r>=R?8:0);c.textAlign="left";c.fillStyle=cell?C.mut:C.tx;c.font=(cell?"bold ":"")+"14px "+FF;c.fillText(label,P+8,yy+RH/2);
+  c.textAlign="center";vals.forEach((v,i)=>{const x=P+NW+i*CW;if(!cell){rr(x+1,yy+1,CW-2,RH-2,6);c.fillStyle=col[v]||C.off;c.fill();c.fillStyle=v==="OFF"?C.offTx:"#14213d"}else c.fillStyle=C.mut;c.font="bold 13px "+FF;c.fillText(String(v),x+CW/2,yy+RH/2)})};
  const st=S.emp.map(e=>{const a=[];for(let i=1;i<=n;i++)a.push(status(e,Date.UTC(y,m,i)));return a});
  S.emp.forEach((e,r)=>rowAt(r,e.nama,st[r],false));
  [["I","Jumlah Shift I"],["II","Jumlah Shift II"],["OFF","Jumlah OFF"]].forEach(([k,l],j)=>rowAt(R+j,l,Array.from({length:n},(_,i)=>st.filter(a=>a[i]===k).length),true));
- c.textAlign="right";c.fillStyle="#98a2b3";c.font="12px "+FF;c.fillText("Jadwal Outage PT MEI",W-P,H-16);
+ c.textAlign="right";c.fillStyle=C.ft;c.font="12px "+FF;c.fillText("Jadwal Outage PT MEI",W-P,H-16);
  cv.toBlob(b=>{if(b)saveBlob(b,("Jadwal_Tim_"+MN[m]+"_"+y)+".jpg")},"image/jpeg",.92)}
 document.addEventListener("click",async ev=>{const b=ev.target.closest?ev.target.closest("button"):null;if(!b||!b.dataset)return;const D=b.dataset;
  if("share" in D)shareImg(b);
@@ -277,7 +278,7 @@ function vJadwal(){
  <div class="mnav"><button class="btn" data-mon="-1">‹</button><strong>${MN[m]} ${y}</strong><button class="btn" data-mon="1">›</button></div>
  <div class="cal">${c}</div>
  <p class="mut">Bulan ini: Shift I ${cnt.I||0} hari · Shift II ${cnt.II||0} hari · OFF ${cnt.OFF||0} hari. Ketuk tanggal untuk melihat siapa saja yang masuk hari itu.</p>
- <div class="acts"><button class="btn" data-ics>Ekspor Kalender Saya (.ics)</button><button class="btn pri" data-dl>Unduh Jadwal (.jpg)</button></div>`}
+ <div class="acts"><button class="btn" data-ics>Ekspor ke kalender saya (.ics)</button><button class="btn pri" data-dl>Unduh Jadwal (JPG)</button></div>`}
 
 function render(){
  $("#nav").innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?"on":""}">${l}</button>`).join("");
