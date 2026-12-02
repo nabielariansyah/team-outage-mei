@@ -225,7 +225,7 @@ function vTim(){
  let h=`<div class="mnav"><button class="btn" data-mon="-1">‹</button><strong>${MN[m]} ${y}</strong><button class="btn" data-mon="1">›</button></div><div class="scroll"><table class="tm"><tr><th class="nm"></th>${days.map(x=>`<th class="${cl(x)}">${DN[x.w].slice(0,3)}</th>`).join("")}</tr><tr><th class="nm"></th>${days.map(x=>`<th class="${cl(x)}">${x.i}</th>`).join("")}</tr>`;
  S.emp.forEach((e,r)=>{h+=`<tr><td class="nm">${esc(e.nama)}</td>${st[r].map(s=>`<td class="s-${s}">${s}</td>`).join("")}</tr>`});
  [["I","Jumlah Shift I"],["II","Jumlah Shift II"],["OFF","Jumlah OFF"]].forEach(([k,l])=>{h+=`<tr><td class="nm cs">${l}</td>${days.map((x,j)=>`<td class="cs">${st.filter(a=>a[j]===k).length}</td>`).join("")}</tr>`});
- return h+`</table></div><p class="mut">Geser ke kanan untuk melihat tanggal berikutnya.</p><div style="text-align:right"><button class="btn pri" data-dltim>Unduh Gambar (JPG)</button></div>`}
+ return h+`</table></div><p class="mut">Geser ke kanan untuk melihat tanggal berikutnya.</p><div style="text-align:right"><button class="btn pri" data-dltim>Unduh Jadwal (.jpg)</button></div>`}
 function dlTim(){
  if(!S.emp.length)return;const d=new Date(mon),y=d.getUTCFullYear(),m=d.getUTCMonth(),n=new Date(Date.UTC(y,m+1,0)).getUTCDate();
  const Z=2,P=24,NW=190,CW=34,RH=30,R=S.emp.length,y0=88,y1=y0+52,W=P*2+NW+n*CW,H=y1+(R+3)*RH+8+44;
@@ -277,7 +277,7 @@ function vJadwal(){
  <div class="mnav"><button class="btn" data-mon="-1">‹</button><strong>${MN[m]} ${y}</strong><button class="btn" data-mon="1">›</button></div>
  <div class="cal">${c}</div>
  <p class="mut">Bulan ini: Shift I ${cnt.I||0} hari · Shift II ${cnt.II||0} hari · OFF ${cnt.OFF||0} hari. Ketuk tanggal untuk melihat siapa saja yang masuk hari itu.</p>
- <div class="acts"><button class="btn" data-ics>Ekspor ke kalender saya (.ics)</button><button class="btn pri" data-dl>Unduh Jadwal (.jpg)</button></div>`}
+ <div class="acts"><button class="btn" data-ics>Ekspor Kalender Saya (.ics)</button><button class="btn pri" data-dl>Unduh Jadwal (.jpg)</button></div>`}
 
 function render(){
  $("#nav").innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?"on":""}">${l}</button>`).join("");
