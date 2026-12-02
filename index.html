@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jadwal Outage PT MEI</title>
+<title>Jadwal Operation MEI</title>
 <style>
 :root{color-scheme:light;--k:1;--bg:#f4f6fa;--card:#fff;--tx:#14213d;--mut:#667085;--bd:#dfe3ea;--hd:#1f3864;--g:#92d050;--b:#9dc3e6;--o:#eceff3;--or:#c00000;--ac:#ffc000;--in:#fff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -85,9 +85,9 @@ th{font-weight:600;color:var(--mut);padding:0 4px}
 </head>
 <body>
 <header>
-<div class="top"><h1>Jadwal Outage PT MEI</h1><button class="gear" id="gear" aria-label="Pengaturan tampilan"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></div>
+<div class="top"><h1>Jadwal Operation (Forced Outage)</h1><button class="gear" id="gear" aria-label="Pengaturan tampilan"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></div>
 <nav id="nav"></nav>
-<div class="sp hide" id="sp"><h4>Mode tampilan</h4><div class="seg"><button data-th="dark">Gelap</button><button data-th="light">Terang</button></div><h4>Ukuran</h4><div class="seg"><button data-sz="s">Kecil</button><button data-sz="m">Sedang</button><button data-sz="l">Besar</button></div></div>
+<div class="sp hide" id="sp"><h4>Mode Tampilan</h4><div class="seg"><button data-th="dark">Gelap</button><button data-th="light">Terang</button></div><h4>Ukuran</h4><div class="seg"><button data-sz="s">Kecil</button><button data-sz="m">Sedang</button><button data-sz="l">Besar</button></div></div>
 </header>
 <main id="app"></main>
 <script>
@@ -226,7 +226,7 @@ function vTim(){
  let h=`<div class="mnav"><button class="btn" data-mon="-1">‹</button><strong>${MN[m]} ${y}</strong><button class="btn" data-mon="1">›</button></div><div class="scroll"><table class="tm"><tr><th class="nm"></th>${days.map(x=>`<th class="${cl(x)}">${DN[x.w].slice(0,3)}</th>`).join("")}</tr><tr><th class="nm"></th>${days.map(x=>`<th class="${cl(x)}">${x.i}</th>`).join("")}</tr>`;
  S.emp.forEach((e,r)=>{h+=`<tr><td class="nm">${esc(e.nama)}</td>${st[r].map(s=>`<td class="s-${s}">${s}</td>`).join("")}</tr>`});
  [["I","Jumlah Shift I"],["II","Jumlah Shift II"],["OFF","Jumlah OFF"]].forEach(([k,l])=>{h+=`<tr><td class="nm cs">${l}</td>${days.map((x,j)=>`<td class="cs">${st.filter(a=>a[j]===k).length}</td>`).join("")}</tr>`});
- return h+`</table></div><p class="mut">Geser ke kanan untuk melihat tanggal berikutnya.</p><div style="text-align:right"><button class="btn pri" data-dltim>Unduh Gambar (JPG)</button></div>`}
+ return h+`</table></div><p class="mut">Geser ke kanan untuk melihat tanggal berikutnya.</p><div style="text-align:right"><button class="btn pri" data-dltim>Unduh Gambar (.jpg)</button></div>`}
 function dlTim(){
  if(!S.emp.length)return;const d=new Date(mon),y=d.getUTCFullYear(),m=d.getUTCMonth(),n=new Date(Date.UTC(y,m+1,0)).getUTCDate();
  const Z=2,P=24,NW=190,CW=34,RH=30,R=S.emp.length,y0=88,y1=y0+52,W=P*2+NW+n*CW,H=y1+(R+3)*RH+8+44;
@@ -278,7 +278,7 @@ function vJadwal(){
  <div class="mnav"><button class="btn" data-mon="-1">‹</button><strong>${MN[m]} ${y}</strong><button class="btn" data-mon="1">›</button></div>
  <div class="cal">${c}</div>
  <p class="mut">Bulan ini: Shift I ${cnt.I||0} hari · Shift II ${cnt.II||0} hari · OFF ${cnt.OFF||0} hari. Ketuk tanggal untuk melihat siapa saja yang masuk hari itu.</p>
- <div class="acts"><button class="btn" data-ics>Ekspor ke kalender saya (.ics)</button><button class="btn pri" data-dl>Unduh Jadwal (JPG)</button></div>`}
+ <div class="acts"><button class="btn" data-ics>Ekspor Kalender Saya (.ics)</button><button class="btn pri" data-dl>Unduh Jadwal (.jpg)</button></div>`}
 
 function render(){
  $("#nav").innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?"on":""}">${l}</button>`).join("");
