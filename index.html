@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jadwal Operation MEI</title>
+<title>Jadwal Outage PT MEI</title>
 <style>
-:root{color-scheme:light;--k:1;--bg:#f4f6fa;--card:#fff;--tx:#14213d;--mut:#667085;--bd:#dfe3ea;--hd:#1f3864;--g:#92d050;--b:#9dc3e6;--o:#eceff3;--or:#c00000;--ac:#ffc000;--in:#fff;
+:root{color-scheme:light;--warn:#b45309;--k:1;--bg:#f4f6fa;--card:#fff;--tx:#14213d;--mut:#667085;--bd:#dfe3ea;--hd:#1f3864;--g:#92d050;--b:#9dc3e6;--o:#eceff3;--or:#c00000;--ac:#ffc000;--in:#fff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#1a2133;--tx:#e8ecf4;--mut:#98a2b3;--bd:#2b3550;--o:#2b3550;--or:#ff8a8a;--in:#10162a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1420;--card:#1a2133;--tx:#e8ecf4;--mut:#98a2b3;--bd:#2b3550;--o:#2b3550;--or:#ff8a8a;--in:#10162a;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#1a2133;--tx:#e8ecf4;--mut:#98a2b3;--bd:#2b3550;--o:#2b3550;--or:#ff8a8a;--in:#10162a;--warn:#ffc000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#1a2133;--tx:#e8ecf4;--mut:#98a2b3;--bd:#2b3550;--o:#2b3550;--or:#ff8a8a;--in:#10162a;--warn:#ffc000;color-scheme:dark}
 html[data-size="s"]{--k:.88}html[data-size="l"]{--k:1.2}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font-size:calc(15px*var(--k));line-height:1.4;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -35,7 +35,7 @@ button.del{flex:0 0 auto;color:var(--or)}
 .date{font-size:calc(19px*var(--k));font-weight:700;margin:4px 0 12px}
 .sec{border-radius:12px;margin-bottom:12px;overflow:hidden;border:1px solid var(--bd);background:var(--card)}
 .sec h3{margin:0;padding:9px 12px;display:flex;justify-content:space-between;font-size:calc(15px*var(--k));color:#1a1a1a}
-.sec.sI h3{background:var(--g)}.sec.sII h3{background:var(--b)}.sec.sOFF h3{background:var(--o);color:var(--tx)}
+.sec.sI h3{background:var(--g)}.sec.sII h3{background:var(--b)}.sec.sIII h3{background:#d9b8f0}.sec.sOFF h3{background:var(--o);color:var(--tx)}
 .sec ul{list-style:none;margin:0;padding:0}
 .sec li{padding:9px 12px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;gap:8px}
 .sec li small{color:var(--mut)}
@@ -81,16 +81,20 @@ th{font-weight:600;color:var(--mut);padding:0 4px}
 .tm th.tdy{outline:2px solid var(--ac);outline-offset:-1px}
 .tm .nm{position:sticky;left:0;z-index:1;background:var(--bg);text-align:left;white-space:nowrap;min-width:0;padding:5px 8px 5px 2px;font-weight:600;color:var(--tx);border-radius:0}
 .tm .cs{color:var(--mut)}
+.mode{font-size:calc(12px*var(--k));color:var(--mut);margin-top:2px}.mode.nm{color:var(--warn);font-weight:600}
+.note{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--warn);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:calc(13px*var(--k))}.note b{display:block;color:var(--warn);margin-bottom:2px}
 </style>
 </head>
 <body>
 <header>
-<div class="top"><h1>Jadwal Operation (Forced Outage)</h1><button class="gear" id="gear" aria-label="Pengaturan tampilan"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></div>
+<div class="top"><h1>Jadwal Outage PT MEI</h1><button class="gear" id="gear" aria-label="Pengaturan tampilan"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></div>
 <nav id="nav"></nav>
-<div class="sp hide" id="sp"><h4>Mode Tampilan</h4><div class="seg"><button data-th="dark">Gelap</button><button data-th="light">Terang</button></div><h4>Ukuran</h4><div class="seg"><button data-sz="s">Kecil</button><button data-sz="m">Sedang</button><button data-sz="l">Besar</button></div></div>
+<div class="sp hide" id="sp"><h4>Mode tampilan</h4><div class="seg"><button data-th="dark">Gelap</button><button data-th="light">Terang</button></div><h4>Ukuran</h4><div class="seg"><button data-sz="s">Kecil</button><button data-sz="m">Sedang</button><button data-sz="l">Besar</button></div></div>
 </header>
 <main id="app"></main>
 <script>
+// ===== SHIFT NORMAL SEMENTARA: ubah tanggal di baris berikut. selesai kosong = belum ditentukan =====
+const NORMAL={mulai:"2026-12-10",selesai:""};
 const DEF={start:"2026-11-01",
 emp:[["S1015","Santoso Aji","C","A"],["S1043","Rahmatullah","A","B"],["S1103","Syahrijal","B","A"],["S1014","Iwan Nurdianto","C","B"],["S1108","Abdurrosyid","D","A"],["S1419","Khanet Dias Suganda","D","B"],["S1421","Achmad Fajrul Falah","A","A"],["S1162","Wanda Andriana","A","B"],["S1160","Jumadi Triyatno","C","A"],["S1107","Ahmad Syauqibika","B","B"],["S1303","Supardi","A","A"],["S1156","Kristiawadi","D","B"],["SC1318","Muhammad Ilham P","B","B"]].map(a=>({nik:a[0],nama:a[1],gs:a[2],go:a[3],role:({"Rahmatullah":"Watchman","Abdurrosyid":"Watchman","Khanet Dias Suganda":"Gas Checker","Wanda Andriana":"Gas Checker","Jumadi Triyatno":"Gas Checker","Ahmad Syauqibika":"Watchman"})[a[1]]||""})),
 shift:{A:"III III OFF OFF I I II II".split(" "),B:"OFF OFF I I II II III III".split(" "),C:"I I II II III III OFF OFF".split(" "),D:"II II III III OFF OFF I I".split(" ")},
@@ -108,8 +112,10 @@ const fmt=t=>{const d=new Date(t);return DN[d.getUTCDay()]+", "+d.getUTCDate()+"
 const R0=Date.UTC(2026,10,1),R1=Date.UTC(2027,9,31);
 const mod=(a,n)=>((a%n)+n)%n;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function inNormal(t){return !!NORMAL.mulai&&t>=parse(NORMAL.mulai)&&(!NORMAL.selesai||t<=parse(NORMAL.selesai))}
 function status(e,t){const i=Math.round((t-parse(S.start))/864e5),sh=S.shift[e.gs],ou=S.out[e.go];
- if(!sh||!ou)return "?";return sh[mod(i,sh.length)]==="OFF"?"OFF":ou[mod(i,ou.length)]}
+ if(!sh)return "?";const v=sh[mod(i,sh.length)];if(inNormal(t))return v;
+ if(!ou)return "?";return v==="OFF"?"OFF":ou[mod(i,ou.length)]}
 let tab="cari",sel=todayT(),ci=0,mon=Date.UTC(new Date(sel).getUTCFullYear(),new Date(sel).getUTCMonth(),1);
 const TABS=[["cari","Cari Tanggal"],["jadwal","Per Karyawan"],["tim","Seluruh Tim"]];
 
@@ -143,7 +149,7 @@ function dlJpg(){
   c.fillStyle=s==="OFF"?C.offNum:"#3a4452";c.font="13px "+FF;c.fillText(String(i),x+cw/2,yy+16);
   c.fillStyle=s==="OFF"?C.offTx:"#14213d";c.font="bold 18px "+FF;c.fillText(s,x+cw/2,yy+40)}
  c.textAlign="left";c.fillStyle=C.mut;c.font="14px "+FF;
- c.fillText("Bulan ini: Shift I "+(cnt.I||0)+" hari \u00b7 Shift II "+(cnt.II||0)+" hari \u00b7 OFF "+(cnt.OFF||0)+" hari",P,H-34);
+ c.fillText("Bulan ini: Shift I "+(cnt.I||0)+" hari \u00b7 Shift II "+(cnt.II||0)+" hari"+(cnt.III?" \u00b7 Shift III "+cnt.III+" hari":"")+" \u00b7 OFF "+(cnt.OFF||0)+" hari",P,H-34);
  c.textAlign="right";c.fillStyle=C.ft;c.font="12px "+FF;c.fillText("Jadwal Outage PT MEI",W-P,H-12);
  const fn=("Jadwal_"+e.nama+"_"+MN[m]+"_"+y).replace(/[^\w\-]+/g,"_")+".jpg";
  cv.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)},"image/jpeg",.92)}
@@ -167,17 +173,18 @@ async function makeShareImg(photos){
  if(photos)await Promise.all(lst.flatMap(x=>x[2]).map(async e=>imgs.set(e.nama,await loadAv(e))));
  const sh=sup.map(x=>Math.max(54,20+22*Math.max(1,x.r&&x.r.n.length||1)));
  const supH=HH+sh.reduce((a,b)=>a+b,0),lh=lst.map(x=>HH+Math.max(1,x[2].length)*MR);
- const H=P+44+supH+G+lh[0]+G+lh[1]+G+30;
+ const NM=inNormal(sel),OF=NM?22:0,H=P+44+OF+supH+G+lh[0]+G+lh[1]+G+30;
  const cv=document.createElement("canvas");cv.width=W*Z;cv.height=H*Z;const c=cv.getContext("2d");c.scale(Z,Z);
  const rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
  c.fillStyle=C.bg;c.fillRect(0,0,W,H);c.textBaseline="middle";c.textAlign="left";
  c.fillStyle=C.tx;c.font="bold 24px "+FF;c.fillText(fmt(sel),P,P+16);
+ if(NM){c.fillStyle=TP.th==="dark"?"#ffc000":"#b45309";c.font="bold 13px "+FF;c.fillText("Jadwal shift normal (sementara)",P,P+40)}
  const card=(y,h,hc,title,tc,right)=>{c.save();rr(P,y,CW,h,12);c.fillStyle=C.card;c.fill();c.clip();c.fillStyle=hc;c.fillRect(P,y,CW,HH);c.restore();
   rr(P,y,CW,h,12);c.strokeStyle=C.bd;c.lineWidth=1;c.stroke();
   c.textAlign="left";c.fillStyle=tc;c.font="bold 16px "+FF;c.fillText(title,P+14,y+HH/2);
   if(right){c.textAlign="right";c.fillText(right,P+CW-14,y+HH/2)}};
  const line=y=>{c.beginPath();c.moveTo(P,y);c.lineTo(P+CW,y);c.strokeStyle=C.bd;c.lineWidth=1;c.stroke()};
- let y=P+44;card(y,supH,"#1f3864","Shift Supervisor","#fff");
+ let y=P+44+OF;card(y,supH,"#1f3864","Shift Supervisor","#fff");
  const chipC={I:"#92d050",II:"#9dc3e6",III:"#d9b8f0"};let ry=y+HH;
  sup.forEach((x,i)=>{const h=sh[i];line(ry);
   rr(P+14,ry+(h-30)/2,86,30,6);c.fillStyle=chipC[x.k];c.fill();
@@ -215,7 +222,7 @@ function dlIcs(){
  const st=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,""),id=(e.nik||e.nama).replace(/[^A-Za-z0-9]/g,"");
  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Jadwal Outage PT MEI//ID","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:"+q("Jadwal Outage - "+e.nama)];
  for(let t=R0;t<=R1;t+=864e5){const s=status(e,t);
-  L.push("BEGIN:VEVENT","UID:"+id+"-"+ds(t)+"@team-outage-mei","DTSTAMP:"+st,"DTSTART;VALUE=DATE:"+ds(t),"DTEND;VALUE=DATE:"+ds(t+864e5),"SUMMARY:"+(s==="OFF"?"OFF":"Shift "+s),"DESCRIPTION:"+q("Jadwal Outage PT MEI - "+e.nama),"TRANSP:TRANSPARENT","END:VEVENT")}
+  L.push("BEGIN:VEVENT","UID:"+id+"-"+ds(t)+"@team-outage-mei","DTSTAMP:"+st,"DTSTART;VALUE=DATE:"+ds(t),"DTEND;VALUE=DATE:"+ds(t+864e5),"SUMMARY:"+(s==="OFF"?"OFF":"Shift "+s),"DESCRIPTION:"+q((inNormal(t)?"Shift normal (sementara) - ":"Jadwal Outage PT MEI - ")+e.nama),"TRANSP:TRANSPARENT","END:VEVENT")}
  L.push("END:VCALENDAR");
  saveBlob(new Blob([L.map(fold).join("\r\n")+"\r\n"],{type:"text/calendar;charset=utf-8"}),("Jadwal_"+e.nama+"_2026-2027").replace(/[^\w\-]+/g,"_")+".ics")}
 function vTim(){
@@ -225,11 +232,11 @@ function vTim(){
  const cl=x=>(x.w===0||x.w===6?" we":"")+(x.t===sel?" tdy":""),st=S.emp.map(e=>days.map(x=>status(e,x.t)));
  let h=`<div class="mnav"><button class="btn" data-mon="-1">‹</button><strong>${MN[m]} ${y}</strong><button class="btn" data-mon="1">›</button></div><div class="scroll"><table class="tm"><tr><th class="nm"></th>${days.map(x=>`<th class="${cl(x)}">${DN[x.w].slice(0,3)}</th>`).join("")}</tr><tr><th class="nm"></th>${days.map(x=>`<th class="${cl(x)}">${x.i}</th>`).join("")}</tr>`;
  S.emp.forEach((e,r)=>{h+=`<tr><td class="nm">${esc(e.nama)}</td>${st[r].map(s=>`<td class="s-${s}">${s}</td>`).join("")}</tr>`});
- [["I","Jumlah Shift I"],["II","Jumlah Shift II"],["OFF","Jumlah OFF"]].forEach(([k,l])=>{h+=`<tr><td class="nm cs">${l}</td>${days.map((x,j)=>`<td class="cs">${st.filter(a=>a[j]===k).length}</td>`).join("")}</tr>`});
- return h+`</table></div><p class="mut">Geser ke kanan untuk melihat tanggal berikutnya.</p><div style="text-align:right"><button class="btn pri" data-dltim>Unduh Gambar (.jpg)</button></div>`}
+ [["I","Jumlah Shift I"],["II","Jumlah Shift II"],...(st.some(a=>a.includes("III"))?[["III","Jumlah Shift III"]]:[]),["OFF","Jumlah OFF"]].forEach(([k,l])=>{h+=`<tr><td class="nm cs">${l}</td>${days.map((x,j)=>`<td class="cs">${st.filter(a=>a[j]===k).length}</td>`).join("")}</tr>`});
+ return h+`</table></div><p class="mut">Geser ke kanan untuk melihat tanggal berikutnya.</p><div style="text-align:right"><button class="btn pri" data-dltim>Unduh Gambar (JPG)</button></div>`}
 function dlTim(){
  if(!S.emp.length)return;const d=new Date(mon),y=d.getUTCFullYear(),m=d.getUTCMonth(),n=new Date(Date.UTC(y,m+1,0)).getUTCDate();
- const Z=2,P=24,NW=190,CW=34,RH=30,R=S.emp.length,y0=88,y1=y0+52,W=P*2+NW+n*CW,H=y1+(R+3)*RH+8+44;
+ const Z=2,P=24,NW=190,CW=34,RH=30,R=S.emp.length,y0=88,y1=y0+52,W=P*2+NW+n*CW,NS=(()=>{for(const e of S.emp)for(let i=1;i<=n;i++)if(status(e,Date.UTC(y,m,i))==="III")return 4;return 3})(),H=y1+(R+NS)*RH+8+44;
  const cv=document.createElement("canvas");cv.width=W*Z;cv.height=H*Z;const c=cv.getContext("2d");c.scale(Z,Z);
  const C=imgPal(),FF="'Segoe UI',Roboto,Arial,sans-serif",col={I:"#92d050",II:"#9dc3e6",III:"#d9b8f0",OFF:C.off};
  const rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
@@ -244,12 +251,17 @@ function dlTim(){
   c.textAlign="center";vals.forEach((v,i)=>{const x=P+NW+i*CW;if(!cell){rr(x+1,yy+1,CW-2,RH-2,6);c.fillStyle=col[v]||C.off;c.fill();c.fillStyle=v==="OFF"?C.offTx:"#14213d"}else c.fillStyle=C.mut;c.font="bold 13px "+FF;c.fillText(String(v),x+CW/2,yy+RH/2)})};
  const st=S.emp.map(e=>{const a=[];for(let i=1;i<=n;i++)a.push(status(e,Date.UTC(y,m,i)));return a});
  S.emp.forEach((e,r)=>rowAt(r,e.nama,st[r],false));
- [["I","Jumlah Shift I"],["II","Jumlah Shift II"],["OFF","Jumlah OFF"]].forEach(([k,l],j)=>rowAt(R+j,l,Array.from({length:n},(_,i)=>st.filter(a=>a[i]===k).length),true));
+ [["I","Jumlah Shift I"],["II","Jumlah Shift II"],...(NS===4?[["III","Jumlah Shift III"]]:[]),["OFF","Jumlah OFF"]].forEach(([k,l],j)=>rowAt(R+j,l,Array.from({length:n},(_,i)=>st.filter(a=>a[i]===k).length),true));
  c.textAlign="right";c.fillStyle=C.ft;c.font="12px "+FF;c.fillText("Jadwal Outage PT MEI",W-P,H-16);
  cv.toBlob(b=>{if(b)saveBlob(b,("Jadwal_Tim_"+MN[m]+"_"+y)+".jpg")},"image/jpeg",.92)}
 document.addEventListener("click",async ev=>{const b=ev.target.closest?ev.target.closest("button"):null;if(!b||!b.dataset)return;const D=b.dataset;
  if("share" in D)shareImg(b);
  else if("ics" in D)dlIcs();else if("dltim" in D)dlTim()});
+function banner(){
+ if(!NORMAL.mulai)return"";const a=parse(NORMAL.mulai),b=NORMAL.selesai?parse(NORMAL.selesai):null,n=todayT();if(b&&n>b)return"";
+ const f=t=>{const d=new Date(t);return d.getUTCDate()+" "+MN[d.getUTCMonth()]+" "+d.getUTCFullYear()};
+ const m=b?"Jadwal Team Outage sementara kembali ke shift normal pada "+f(a)+" sampai "+f(b)+". Setelah itu jadwal outage berlaku kembali.":(n<a?"Mulai ":"Sejak ")+f(a)+", jadwal Team Outage sementara kembali ke shift normal. Jadwal outage akan berlaku kembali pada waktu yang belum ditentukan (menunggu keputusan atasan).";
+ return `<div class="note"><b>Informasi</b>${esc(m)}</div>`}
 function supOn(k){const i=Math.round((sel-parse(S.start))/864e5),g=Object.keys(S.shift).find(x=>S.shift[x][mod(i,S.shift[x].length)]===k);
  return g?{g,n:(S.sup&&S.sup[g])||[]}:null}
 function vSup(){
@@ -257,13 +269,13 @@ function vSup(){
   return `<li class="su"><span class="chip s-${k}">${l}</span><span class="nm">${r&&r.n.length?r.n.map(esc).join("<br>"):"-"}</span><small>${r?"Grup "+r.g:""}</small></li>`}).join("")+`</ul></div>`}
 function vCari(){
  let h=`<div class="bar"><button class="btn" data-step="-1">‹</button><input type="date" id="d" value="${iso(sel)}"><button class="btn" data-step="1">›</button><button class="btn pri" data-today>Hari Ini</button></div>`;
- h+=`<div class="drow"><div class="date">${fmt(sel)}</div><button class="btn ico" data-share aria-label="Bagikan jadwal"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg></button></div>`;
+ h+=`<div class="drow"><div><div class="date">${fmt(sel)}</div><div class="mode${inNormal(sel)?" nm":""}">${inNormal(sel)?"Shift normal (sementara)":"Jadwal Team Outage"}</div></div><button class="btn ico" data-share aria-label="Bagikan jadwal"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg></button></div>`;
  h+=vSup();
  if(sel<R0||sel>R1)h+=`<p class="mut">Di luar periode 1 Nov 2026 – 31 Okt 2027; pola tetap diteruskan.</p>`;
- [["I","Shift I"],["II","Shift II"],["OFF","OFF"]].forEach(([k,l])=>{
+ [["I","Shift I"],["II","Shift II"],...(inNormal(sel)?[["III","Shift III"]]:[]),["OFF","OFF"]].forEach(([k,l])=>{
   const a=S.emp.filter(e=>status(e,sel)===k);
   h+=`<div class="sec s${k}"><h3><span>${l}</span><span>${a.length} orang</span></h3>`+(a.length?`<ul>${a.map(e=>`<li><span>${av(e)}${esc(e.nama)}${e.role?` <small class="rl">(${esc(e.role)})</small>`:""}</span><small>${esc(e.nik)}</small></li>`).join("")}</ul>`:`<div class="none">Tidak ada</div>`)+`</div>`});
- const x=S.emp.filter(e=>["III","?"].includes(status(e,sel)));
+ const x=S.emp.filter(e=>["?"].includes(status(e,sel)));
  if(x.length)h+=`<p class="mut">Perlu dicek pola/grup: ${x.map(e=>esc(e.nama)).join(", ")}</p>`;
  return h}
 
@@ -277,12 +289,12 @@ function vJadwal(){
  return `<label>Karyawan<select id="ce">${S.emp.map((x,i)=>`<option value="${i}"${i===ci?" selected":""}>${esc(x.nama)}</option>`).join("")}</select></label>
  <div class="mnav"><button class="btn" data-mon="-1">‹</button><strong>${MN[m]} ${y}</strong><button class="btn" data-mon="1">›</button></div>
  <div class="cal">${c}</div>
- <p class="mut">Bulan ini: Shift I ${cnt.I||0} hari · Shift II ${cnt.II||0} hari · OFF ${cnt.OFF||0} hari. Ketuk tanggal untuk melihat siapa saja yang masuk hari itu.</p>
- <div class="acts"><button class="btn" data-ics>Ekspor Kalender Saya (.ics)</button><button class="btn pri" data-dl>Unduh Jadwal (.jpg)</button></div>`}
+ <p class="mut">Bulan ini: Shift I ${cnt.I||0} hari · Shift II ${cnt.II||0} hari${cnt.III?` · Shift III ${cnt.III} hari`:""} · OFF ${cnt.OFF||0} hari. Ketuk tanggal untuk melihat siapa saja yang masuk hari itu.</p>
+ <div class="acts"><button class="btn" data-ics>Ekspor ke kalender saya (.ics)</button><button class="btn pri" data-dl>Unduh Jadwal (JPG)</button></div>`}
 
 function render(){
  $("#nav").innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?"on":""}">${l}</button>`).join("");
- $("#app").innerHTML=tab==="cari"?vCari():tab==="jadwal"?vJadwal():vTim()}
+ $("#app").innerHTML=banner()+(tab==="cari"?vCari():tab==="jadwal"?vJadwal():vTim())}
 function $(s){return document.querySelector(s)}
 document.addEventListener("click",ev=>{
  const b=ev.target.closest("button");if(!b)return;const D=b.dataset;
